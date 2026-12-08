@@ -1,0 +1,386 @@
+:root {
+  color-scheme: light;
+  --bg: #efe6d2;
+  --surface: #fffaf1;
+  --ink: #1b1712;
+  --muted: #514a40;
+  --line: #d8c9b0;
+  --primary: #1d4034;
+  --primary-ink: #f6f1e6;
+  --due: #1d4034;
+  --due-ink: #f6f1e6;
+  --taken: #1d4034;
+  --later: #8a4e12;
+  --skipped: #5e574c;
+  --stop: #7c2f28;
+  --shadow: 0 0 0 1px var(--line);
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #121410;
+    --surface: #1c201b;
+    --ink: #f4efe4;
+    --muted: #c9c0b0;
+    --line: #3a4036;
+    --primary: #d7e2c8;
+    --primary-ink: #17211a;
+    --due: #d7e2c8;
+    --due-ink: #17211a;
+    --taken: #d7e2c8;
+    --later: #f0c48a;
+    --skipped: #c9c0b0;
+    --stop: #f0b2a8;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 24px;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app {
+  width: min(100%, 32rem);
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+}
+
+.screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1.1rem 7rem;
+}
+
+.screen h1 {
+  margin: 0 0 0.75rem;
+  font-size: 2rem;
+  line-height: 1.15;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+
+.lede {
+  margin: 0 0 1.5rem;
+  font-size: 1.15rem;
+  line-height: 1.4;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+}
+
+.time-row {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr 1.3fr;
+  gap: 0.5rem;
+}
+
+.field span,
+.hint,
+.meta,
+.footer-note,
+.status,
+.group-label,
+.notice-kicker {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.hint {
+  margin: -0.4rem 0 0;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.75rem 0.85rem;
+  border: 2px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--surface);
+}
+
+textarea {
+  min-height: 5rem;
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+button:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.actions {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: min(100%, 32rem);
+  padding: 0.75rem 1.25rem calc(0.75rem + env(safe-area-inset-bottom));
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.with-nav .screen {
+  padding-bottom: 8rem;
+}
+
+.with-nav .actions {
+  bottom: 4.6rem;
+}
+
+button.primary,
+button.secondary,
+button.quiet,
+button.stop {
+  min-height: 3.4rem;
+  border-radius: 0.9rem;
+  padding: 0.75rem 1rem;
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+
+button.primary {
+  border: 2px solid var(--primary);
+  background: var(--primary);
+  color: var(--primary-ink);
+}
+
+button.secondary,
+button.quiet,
+button.stop {
+  border: 2px solid var(--line);
+  background: var(--surface);
+}
+
+button.stop {
+  color: var(--stop);
+  border-color: var(--stop);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.row,
+.notice {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-radius: 1rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  padding: 0.85rem 1rem;
+}
+
+.row + .row,
+.notice + .notice {
+  margin-top: 0.75rem;
+}
+
+.medicine-name {
+  display: block;
+  font-size: 2rem;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.due-now {
+  margin-bottom: 1.25rem;
+}
+
+.due-now .row {
+  background: var(--due);
+  color: var(--due-ink);
+  box-shadow: none;
+}
+
+.due-now .meta,
+.due-now .status,
+.due-now .model-line {
+  color: color-mix(in srgb, var(--due-ink) 82%, transparent);
+}
+
+.group {
+  margin-top: 1.25rem;
+}
+
+.group-label {
+  margin: 0 0 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.model-line {
+  margin: 0.35rem 0 0;
+  font-size: 1rem;
+}
+
+.status {
+  display: inline-block;
+  margin-top: 0.55rem;
+  font-weight: 700;
+}
+
+.status.taken {
+  color: var(--taken);
+}
+
+.status.later {
+  color: var(--later);
+}
+
+.status.skipped {
+  color: var(--skipped);
+}
+
+.due-now .status {
+  color: var(--due-ink);
+}
+
+.notice {
+  display: block;
+  margin-bottom: 0.85rem;
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.notice .medicine-name {
+  font-size: 1.45rem;
+}
+
+.notice-kicker {
+  color: color-mix(in srgb, var(--bg) 78%, transparent);
+}
+
+.footer-note,
+.empty-day {
+  margin: 1.25rem 0 0;
+  font-size: 1.05rem;
+}
+
+.nav {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: min(100%, 32rem);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom));
+  background: var(--bg);
+  border-top: 2px solid var(--line);
+}
+
+.nav button {
+  min-height: 3rem;
+  border-radius: 0.8rem;
+  border: 2px solid transparent;
+  background: transparent;
+  font-weight: 700;
+}
+
+.nav button[aria-current="page"] {
+  border-color: var(--primary);
+  background: var(--surface);
+}
+
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  background: color-mix(in srgb, #000 45%, transparent);
+  display: grid;
+  place-items: end center;
+  padding: 1rem;
+}
+
+.dialog {
+  width: min(100%, 32rem);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 1.2rem;
+  padding: 1.25rem;
+}
+
+.dialog p {
+  margin: 0 0 1rem;
+  font-size: 1.35rem;
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+.inline-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.inline-actions button {
+  min-height: 2.7rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: 0.7rem;
+  border: 2px solid var(--line);
+  background: var(--bg);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.back {
+  align-self: flex-start;
+  margin: 0 0 0.8rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--primary);
+  font-weight: 700;
+  min-height: 2.5rem;
+}

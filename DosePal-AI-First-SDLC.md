@@ -235,4 +235,8 @@ dosepal/
 | `evidence/runs/run-002-second/` | The hostile fixture fails both gates and leaves the checksum unchanged |
 | `governance/claims-policy.md` | Store text and app text stay an organizer, not a treatment claim |
 
-The first implementation target is `run-001` and `run-002` passing in `tests/gates/` against the fixtures. The screens come after those two runs are reproducible.
+The first implementation target is `run-001` and `run-002` passing in `tests/gates/` against the fixtures. The screens are specified in `DosePal-Design.md` and are built after those two runs are reproducible.
+
+## 5. Design
+
+The version-one screens, flows, copy, and on-screen data rules are in [DosePal-Design.md](DosePal-Design.md). Today and Medicines are the only two places in the app. The medicine name, count, and time are always painted from the saved record. The model may add one short line on Today, and only after the exact-match and no-advice gates pass.
